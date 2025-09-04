@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Add Task</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f5f5f5; }
+        h2 { color: #333; }
+        form { background-color: #fff; padding: 20px; border: 1px solid #ddd; border-radius: 5px; width: 400px; }
+        label { display: block; margin-top: 10px; margin-bottom: 5px; font-weight: bold; }
+        input[type="text"], textarea, input[type="date"] { width: 100%; padding: 6px; border: 1px solid #ccc; border-radius: 4px; }
+        textarea { resize: vertical; height: 100px; }
+        button { margin-top: 15px; padding: 8px 16px; background-color: #4CAF50; border: none; color: white; border-radius: 4px; cursor: pointer; }
+        button:hover { background-color: #45a049; }
+        a.button { display: inline-block; margin-top: 15px; padding: 6px 12px; background-color: #2196F3; color: white; text-decoration: none; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+<h2>Add Task</h2>
+
+<form th:action="@{/admin/tasks/add}" th:object="${task}" method="post">
+    <label>Title:</label>
+    <input type="text" th:field="*{title}" required/>
+
+    <label>Description:</label>
+    <textarea th:field="*{description}" required></textarea>
+
+    <label>Start Date:</label>
+    <input type="date" th:field="*{startDate}" required/>
+
+    <label>Due Date:</label>
+    <input type="date" th:field="*{dueDate}" required/>
+
+    <button type="submit">Add Task</button>
+</form>
+
+<a th:href="@{/admin/tasks}" class="button">Back to Tasks</a>
+
+</body>
+</html>

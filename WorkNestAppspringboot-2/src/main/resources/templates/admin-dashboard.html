@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Admin Dashboard</title></head>
+<body>
+<h2>Admin Dashboard</h2>
+<a th:href="@{/admin/users}">Manage Users</a> |
+<a th:href="@{/admin/tasks}">Manage Tasks</a>
+<h3>All Tasks</h3>
+<table border="1">
+    <tr><th>Title</th><th>Start Date</th><th>Due Date</th><th>Actions</th></tr>
+    <tr th:each="task : ${tasks}">
+        <td th:text="${task.title}"></td>
+        <td th:text="${task.startDate}"></td>
+        <td th:text="${task.dueDate}"></td>
+        <td>
+            <a th:href="@{'/admin/tasks/' + ${task.id}}">Details</a> |
+            <a th:href="@{'/admin/tasks/' + ${task.id} + '/assign'}">Assign</a>
+        </td>
+    </tr>
+</table>
+</body>
+</html>
